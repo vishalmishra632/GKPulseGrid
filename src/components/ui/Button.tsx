@@ -15,7 +15,7 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "bg-[image:var(--gradient-signal)] text-canvas shadow-glow-sm hover:shadow-glow-md",
   secondary:
-    "border border-border bg-surface-raised text-foreground hover:border-white/15 hover:bg-surface-raised/70",
+    "border border-border bg-surface-raised text-foreground hover:border-foreground/15 hover:bg-surface-raised/70",
   ghost: "text-muted hover:bg-surface hover:text-foreground",
   outline: "border border-accent/40 text-foreground hover:border-accent hover:shadow-glow-sm",
 };

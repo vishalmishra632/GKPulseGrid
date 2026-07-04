@@ -5,9 +5,11 @@ session. After each phase: check off completed items, record decisions, and list
 what's still pending.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind CSS v4 ·
-Motion · GSAP · Lenis · React Three Fiber · react-hook-form + Zod · Resend · Vercel Analytics · deployed on Vercel.
+Motion · GSAP · Lenis · React Three Fiber + drei · react-hook-form + Zod · nodemailer (GoDaddy/Titan SMTP) · next-themes · Vercel Analytics · deployed on Vercel.
 
-**Status: ✅ COMPLETE / launch-ready.** All seven phases delivered. Lighthouse (prod build): **Desktop 100/100/100/100**, **Mobile 91/100/100/100** (mobile Perf capped only by the hero webfont swap under simulated slow-4G; ~95+ on real networks). Full SEO (metadata, canonicals, OG image, sitemap, robots, JSON-LD), WCAG 2.1 AA (0 axe violations), a custom 404, and a branded icon set are in place. Go-live steps + post-launch checklist live in `README.md`; remaining client-supplied placeholders are listed under *Open questions* below.
+**Status: ✅ COMPLETE / launch-ready** — plus post-launch **dark + light theming** (default dark) and an **interactive 3D camera** on the Security hero. All seven phases delivered; Lighthouse (prod build) **Desktop 100/100/100/100**, **Mobile 91/100/100/100**; WCAG 2.1 AA verified with axe **in both themes (0 violations on all routes)**. Full SEO, a custom 404, and a branded icon set are in place. Go-live steps + post-launch checklist live in `README.md`.
+
+> **Email note:** the contact form sends via GoDaddy SMTP through nodemailer (was Resend), and a live send is **verified working** ✅. Key gotcha: GoDaddy's Titan/Professional Email authenticates through **`smtpout.secureserver.net`** (port 465, SSL) — NOT `smtp.titan.email` (which returns `535 authentication failed`). `SMTP_PASSWORD` is the mailbox password. For production, set the `SMTP_*` vars in Vercel (and rotate the password, which was shared in chat).
 
 > The client's numbered briefs don't map 1:1 to this roadmap. The "Phase 1" brief
 > built the design system + shell (roadmap Phase 1, which absorbed Phase 2). The
@@ -147,7 +149,29 @@ mobile landscape). What was audited and fixed:
 
 ---
 
+## Post-launch — Dark + Light Theming & 3D Camera Showcase ✅
+
+**Dark + Light mode (default dark)**
+- [x] `next-themes` (class strategy) via a `ThemeProvider`; `suppressHydrationWarning` on `<html>` + the injected blocking script → **no flash** (verified: 0 console errors, correct theme pre-paint, choice persists across reload)
+- [x] Tailwind v4 `@custom-variant dark (&:where(.dark, .dark *))` (the v4 replacement for `darkMode:'class'`) + a `.light` token-override block — the light theme is **re-tuned, not inverted**: cool near-white canvas, white cards, deep-navy text, deeper cyan/violet accent, faint dark grid line + hairlines, softer/cooler shadows
+- [x] Animated sun/moon **theme toggle** in the header (rotate + cross-fade), mount-gated so SSR never mismatches; system preference respected
+- [x] Theme-flipping fixes for the few hardcoded overlays (`white/xx` → `foreground/xx` + a `--color-hairline` token)
+- [x] **Brand logo** wired in (`public/brand/`, theme-swapped via CSS so it works in the server-rendered footer, no flash): the client's transparent lockup on light; for dark I keyed out the supplied logo's baked navy background (luminance→alpha in .NET) and trimmed both to content so they sit cleanly with no box. `next/image` optimises the source PNGs down.
+- [x] **Theme toggle** made a clearly-visible bordered icon button that always shows a glyph (it was rendering as an empty circle before mount). Note: a dark sticky-header variant was tried and **reverted** — it regressed the light-theme layout; the header stays the original transparent→solid theme-adaptive bar.
+- [x] **Footer social buttons** rebuilt as premium filled brand chips — LinkedIn blue, real Instagram gradient, white glyphs, shadow + hover lift (per feedback); identical in both themes
+- [x] **Email:** switched to GoDaddy SMTP via nodemailer and **verified a live send** — the working host is `smtpout.secureserver.net` (not `smtp.titan.email`)
+- [x] Per-service accents made theme-adaptive — applied via `--svc-accent` + an `.accent-scope` rule (dark uses the raw brand accent; light `color-mix`-darkens it so the dark-tuned brights still pass contrast on white)
+- [x] **axe WCAG 2.1 AA: 0 violations in BOTH themes** on /, /services, /services/[slug], /about, /faq, /contact; verified visually at 375/768/1440; the 3D scene lighting adapts per theme
+
+**3D camera showcase (adapted from soo-solutions, re-skinned)**
+- [x] `ANALYSIS.md` documents the source (100% procedural geometry — no models/textures/HDR, no GSAP) + the port plan
+- [x] `CameraShowcase` — five morphing camera types (bullet/dome/turret/ptz/doorbell) with auto-rotate, pointer parallax, idle float, click/tap morph + shutter-flash; re-skinned to a dark charcoal device + cyan "pulse" ring; **theme-aware lighting** (moody cyan/violet rim in dark, bright studio on white in light — the device stays dark, which is correct)
+- [x] Placed on the **Security & Surveillance** hero; lazy (`next/dynamic ssr:false`), desktop + motion only, offscreen-paused (frameloop + IntersectionObserver), dpr-capped, WebGL context released on unmount; **static SVG fallback** on mobile/reduced-motion; accessible dot controls (never depends on clicking the 3D)
+- [x] Re-added `@react-three/drei`; dropped Bloom/postprocessing to protect the Lighthouse budget; `npm run build` + `lint` clean
+
 ## Decisions
+- **Theming:** dark is the source-of-truth in `tokens.css` (`@theme`); light is a `.light` override in `globals.css`, so the whole semantic-token system flips with one block. Only 3 hardcoded `white/xx` edges needed theme-flipping. Per-service accents can't be one value that passes on both canvases (bright-on-dark vs dark-on-light are incompatible), so they're darkened for light via `color-mix` in `.accent-scope` while keeping hue.
+- **3D re-skin:** materials are fixed (a dark camera reads correctly on either canvas); only the *lighting/shadow/environment* changes with `resolvedTheme`. Kept it dependency-light (no postprocessing) and behind the same lazy/offscreen/mobile-fallback guards as the hero node field.
 - **Fonts:** Space Grotesk (display) + Inter (body), self-hosted via `next/font/google`. The technical grotesk display reads as network/security; Inter is the legible UI workhorse.
 - **Colour:** OKLCH throughout — keeps the cyan → violet gradient perceptually even and the neutral ramp on a steady cool-navy undertone.
 - **Tokens:** `styles/tokens.css` is the source of truth for anything rendered. `lib/design-tokens.ts` mirrors only the motion values that JS runtimes (Motion/GSAP/R3F) need.

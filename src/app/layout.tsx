@@ -7,6 +7,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { siteConfig } from "@/lib/config/site";
 import { localBusinessSchema } from "@/lib/seo/structured-data";
 import "@/styles/globals.css";
@@ -68,34 +69,39 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0e17",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0a0e17" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6fa" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body className="min-h-dvh bg-canvas font-body text-body text-foreground antialiased">
-        <JsonLd data={localBusinessSchema()} />
-        <MotionProvider>
-          <SmoothScroll>
-            <a
-              href="#main-content"
-              className="sr-only rounded-full bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 ring-border focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]"
-            >
-              Skip to content
-            </a>
-            <Header />
-            <main id="main-content" tabIndex={-1} className="outline-none">
-              {children}
-            </main>
-            <Footer />
-            <WhatsAppButton />
-          </SmoothScroll>
-        </MotionProvider>
-        <Analytics />
+        <ThemeProvider>
+          <JsonLd data={localBusinessSchema()} />
+          <MotionProvider>
+            <SmoothScroll>
+              <a
+                href="#main-content"
+                className="sr-only rounded-full bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-lg ring-1 ring-border focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]"
+              >
+                Skip to content
+              </a>
+              <Header />
+              <main id="main-content" tabIndex={-1} className="outline-none">
+                {children}
+              </main>
+              <Footer />
+              <WhatsAppButton />
+            </SmoothScroll>
+          </MotionProvider>
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   );

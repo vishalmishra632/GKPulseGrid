@@ -8,11 +8,11 @@ Premium marketing website for GKPulseGrid — a Canadian security + network solu
 - PREMIUM, out-of-the-box design. Must clearly beat competitor dccommunications.ca on every axis. Never look templated, cluttered, or AI-generated.
 - Flawlessly responsive: 320px to 4K, phone/tablet/laptop/desktop, portrait + landscape. Nothing breaks, overflows, hangs, or janks.
 - Buttery smooth: 60fps animations, zero layout shift (CLS ~0), no hydration errors.
-- Dark-mode-first "network grid" aesthetic (see Design direction).
-- DO NOT copy or reuse anything from the separate soo-solutions project. Entirely different design language.
+- Supports **dark + light themes (default dark)** via next-themes; the "network grid" aesthetic holds in both (see Design direction).
+- Do NOT copy soo-solutions' layout, colour system, or branding — GKPulseGrid keeps its own identity. The ONE sanctioned exception: the interactive 3D camera *technique* (my own work) was adapted and fully re-skinned to our tokens + made theme-aware (see `ANALYSIS.md`).
 
 ## Design direction
-- Theme: dark, premium, "signal / connected grid." Deep charcoal-navy canvas, electric cyan→violet accent for "pulse," subtle animated grid + glowing network nodes as the signature motif (ties to the name PulseGrid).
+- Theme: premium "signal / connected grid," dark by default (deep charcoal-navy canvas, electric cyan→violet "pulse" accent, animated grid + glowing nodes) with a re-tuned — not inverted — light theme (cool near-white canvas, white cards, deeper accent, faint grid). Both are WCAG AA. Tokens live in `styles/tokens.css` (dark defaults) + a `.light` override block in `styles/globals.css`.
 - Motion: purposeful, elegant micro-interactions everywhere. Tasteful 2D + 3D (network node field). Never gratuitous.
 - Layout: generous whitespace, strong type hierarchy, clean sections. Clarity first, wow second — always both.
 

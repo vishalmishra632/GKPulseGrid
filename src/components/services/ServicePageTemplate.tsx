@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { CallToActionBand } from "@/components/sections/CallToActionBand";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { CameraShowcase } from "@/components/three/CameraShowcase";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { cardHoverGlow, cardSurface } from "@/components/ui/Card";
@@ -36,7 +37,7 @@ export function ServicePageTemplate({ service, detail }: ServicePageTemplateProp
     .filter((item): item is Service => Boolean(item));
 
   return (
-    <div style={accentVars(detail.accentFrom, detail.accentTo)}>
+    <div className="accent-scope" style={accentVars(detail.accentFrom, detail.accentTo)}>
       <ServiceHero service={service} detail={detail} />
       <FeaturesSection service={service} overview={detail.overview} features={detail.features} />
       <BenefitsSection benefits={detail.benefits} />
@@ -110,7 +111,14 @@ function ServiceHero({ service, detail }: ServicePageTemplateProps) {
                 className="pointer-events-none absolute inset-0 bg-[image:var(--gradient-signal-soft)] opacity-40"
                 aria-hidden
               />
-              <ServiceHeroVisual id={service.id} />
+              {service.id === "security-surveillance" ? (
+                <CameraShowcase
+                  className="absolute inset-0"
+                  fallback={<ServiceHeroVisual id={service.id} />}
+                />
+              ) : (
+                <ServiceHeroVisual id={service.id} />
+              )}
             </div>
           </Reveal>
         </div>
@@ -242,7 +250,7 @@ function RelatedSection({ related }: { related: Service[] }) {
               <Link
                 href={item.href}
                 style={accentVars(serviceDetails[item.id].accentFrom)}
-                className={cn(cardSurface, cardHoverGlow, focusRing, "group flex h-full flex-col gap-3")}
+                className={cn("accent-scope", cardSurface, cardHoverGlow, focusRing, "group flex h-full flex-col gap-3")}
               >
                 <span className="inline-flex size-11 items-center justify-center rounded-lg border border-border bg-surface-raised text-accent">
                   <RelatedIcon className="size-5" aria-hidden />

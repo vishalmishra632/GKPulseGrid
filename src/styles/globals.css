@@ -1,13 +1,42 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* Tailwind v4 moved the dark-mode switch into CSS. next-themes toggles the
+   `.dark` / `.light` class on <html>; this variant + the `.light` token overrides
+   below drive both themes. Dark is the default (the tokens in tokens.css). */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
 @layer base {
   html {
-    color-scheme: dark;
     background-color: var(--color-canvas);
     -webkit-text-size-adjust: 100%;
     /* Clear the fixed 4rem header when jumping to in-page anchors. */
     scroll-padding-top: 5rem;
+  }
+
+  /* LIGHT THEME — re-tuned, not inverted. A cool near-white canvas with white
+     cards, deep cool-navy text, a slightly deeper cyan/violet accent so it reads
+     on light, faint dark hairlines + grid line, and softer, cooler shadows.
+     next-themes manages `color-scheme` on <html> for native controls. */
+  html.light {
+    --color-canvas: oklch(0.975 0.005 250);
+    --color-surface: oklch(1 0 0);
+    --color-surface-raised: oklch(1 0 0);
+    --color-border: oklch(0.55 0.03 258 / 0.18);
+    --color-foreground: oklch(0.24 0.03 262);
+    --color-muted: oklch(0.43 0.03 260);
+    --color-accent: oklch(0.48 0.14 240);
+    --color-accent-2: oklch(0.5 0.24 293);
+    --color-success: oklch(0.55 0.15 155);
+    --color-warning: oklch(0.6 0.14 70);
+    --color-danger: oklch(0.55 0.22 25);
+    --color-hairline: oklch(0.22 0.03 262 / 0.08);
+    --grid-line: color-mix(in oklab, oklch(0.5 0.03 258) 26%, transparent);
+
+    --shadow-sm: 0 1px 2px oklch(0.4 0.04 262 / 0.08);
+    --shadow-md: 0 10px 28px oklch(0.4 0.05 262 / 0.1);
+    --shadow-lg: 0 24px 60px oklch(0.4 0.06 262 / 0.12);
   }
 
   body {
@@ -28,20 +57,33 @@
   }
 }
 
+@layer base {
+  /* Per-service accents come in via `--svc-accent` (not `--color-accent` inline)
+     so this rule wins: dark uses the raw brand accent; light darkens it (keeping
+     the hue) so the dark-tuned brights still pass contrast on the white canvas. */
+  .accent-scope {
+    --color-accent: var(--svc-accent);
+    --color-accent-2: var(--svc-accent-2);
+  }
+  html.light .accent-scope {
+    --color-accent: color-mix(in oklab, var(--svc-accent), #05070d 42%);
+  }
+}
+
 @layer components {
   /* Signature "network grid" pattern. The GridBackground component adds the edge
-     fade and the slow pan on top of this. Lines lean on a lighter neutral so the
-     grid actually reads against the near-black canvas. */
+     fade and the slow pan on top of this. The line colour is themable so the
+     grid reads on either canvas. */
   .pulse-grid {
     background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--color-neutral-600) 42%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--color-neutral-600) 42%, transparent) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 }
 
 /* Keyframes for the PulseGrid signature motifs. The grid pans exactly one cell
-   (64px) so the loop is seamless; nodes breathe in opacity and scale. */
+   (64px) so the loop is seamless; nodes breathe in opacity. */
 @keyframes grid-pan {
   from {
     transform: translate3d(0, 0, 0);
@@ -73,4 +115,3 @@
     scroll-behavior: auto !important;
   }
 }
-

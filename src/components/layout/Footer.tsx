@@ -63,7 +63,7 @@ export function Footer() {
           <p className="text-xs text-muted">
             © {year} {company.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -71,9 +71,9 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.label}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent/40 hover:text-foreground"
+                className={`inline-flex size-11 items-center justify-center rounded-full text-white shadow-md ring-1 ring-inset ring-white/25 transition-[transform,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-lg ${social.chip}`}
               >
-                <social.icon className="size-4" />
+                <social.icon className="size-[19px]" />
               </a>
             ))}
           </div>

@@ -6,7 +6,7 @@ const transitionTokens =
 
 /** Shared surface + hover treatments, so linked cards elsewhere match the primitives. */
 export const cardSurface = "rounded-xl border border-border bg-surface p-6";
-export const cardHoverLift = `${transitionTokens} hover:-translate-y-1 hover:border-white/15 hover:shadow-lg active:translate-y-0 active:scale-[0.99]`;
+export const cardHoverLift = `${transitionTokens} hover:-translate-y-1 hover:border-foreground/15 hover:shadow-lg active:translate-y-0 active:scale-[0.99]`;
 export const cardHoverGlow = `${transitionTokens} hover:-translate-y-1 hover:border-accent/30 hover:shadow-glow-md active:translate-y-0 active:scale-[0.99]`;
 
 type CardProps = {
@@ -33,7 +33,7 @@ export function GlassCard({ children, className, as = "div", interactive = false
     as,
     {
       className: cn(
-        "relative overflow-hidden rounded-xl border border-white/10 bg-surface/50 p-6 backdrop-blur-xl",
+        "relative overflow-hidden rounded-xl border border-hairline bg-surface/50 p-6 backdrop-blur-xl",
         "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[image:linear-gradient(to_bottom_right,rgba(255,255,255,0.06),transparent_45%)]",
         interactive && cardHoverGlow,
         className,

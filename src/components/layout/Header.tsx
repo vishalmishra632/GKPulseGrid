@@ -5,6 +5,7 @@ import { Menu } from "lucide-react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useCallback, useState } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { mainNav } from "@/content/navigation";
@@ -53,7 +54,8 @@ export function Header() {
           )}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <ThemeToggle />
           <Magnetic className="hidden lg:inline-flex">
             <Button href="/contact" size="md">
               Get a Free Quote

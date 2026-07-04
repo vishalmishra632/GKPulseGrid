@@ -83,6 +83,7 @@ function ServiceIndexCard({
       href={service.href}
       style={accentVars(detail.accentFrom)}
       className={cn(
+        "accent-scope",
         cardSurface,
         cardHoverGlow,
         focusRing,

@@ -57,6 +57,13 @@
   --color-warning: oklch(0.8 0.16 85);
   --color-danger: oklch(0.65 0.2 25);
 
+  /* Hairline edge for glass/cards — a top-light on dark; the light theme flips it
+     to a faint dark edge (see the .light override in globals.css). */
+  --color-hairline: oklch(1 0 0 / 0.08);
+
+  /* Grid-motif line colour — themable so the pattern reads on either canvas. */
+  --grid-line: color-mix(in oklab, var(--color-neutral-600) 42%, transparent);
+
   /* Brand gradients — the cyan → violet pulse as first-class tokens */
   --gradient-signal: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
   --gradient-signal-soft: radial-gradient(circle at 30% 20%, var(--color-accent), transparent 60%);
