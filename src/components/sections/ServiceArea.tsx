@@ -12,6 +12,7 @@ export function ServiceArea() {
       body={serviceArea.body}
       regions={serviceArea.regions}
       caption="Nationwide coverage, local service"
+      interactive
     />
   );
 }

@@ -1,14 +1,13 @@
+import { coverageNodes } from "@/lib/coverage-field";
 import { cn } from "@/lib/utils";
 
-// Roughly west-to-east province nodes, connected as a coverage network.
-const coverageNodes = [
-  { label: "BC", x: 12, y: 58 },
-  { label: "AB", x: 27, y: 50 },
-  { label: "MB", x: 45, y: 46 },
-  { label: "ON", x: 61, y: 57 },
-  { label: "QC", x: 76, y: 48 },
-  { label: "NS", x: 90, y: 54 },
-] as const;
+// Project the shared fractional nodes into this SVG's 100x70 viewBox so the 2D
+// fallback and the 3D field are driven by one source of truth.
+const mapPoints = coverageNodes.map((node) => ({
+  label: node.label,
+  x: node.fx * 100,
+  y: node.fy * 70,
+}));
 
 type CoverageMapProps = {
   className?: string;
@@ -25,17 +24,17 @@ export function CoverageMap({ className }: CoverageMapProps) {
       className={cn("absolute inset-0 size-full", className)}
     >
       <g stroke="var(--color-accent)" strokeWidth={0.25} opacity={0.4}>
-        {coverageNodes.slice(1).map((node, index) => (
+        {mapPoints.slice(1).map((node, index) => (
           <line
             key={node.label}
-            x1={coverageNodes[index].x}
-            y1={coverageNodes[index].y}
+            x1={mapPoints[index].x}
+            y1={mapPoints[index].y}
             x2={node.x}
             y2={node.y}
           />
         ))}
       </g>
-      {coverageNodes.map((node, index) => (
+      {mapPoints.map((node, index) => (
         <g key={node.label}>
           <circle
             cx={node.x}

@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { CoverageField } from "@/components/three/CoverageField";
 import { CoverageMap } from "@/components/ui/CoverageMap";
 import { GridBackground } from "@/components/ui/GridBackground";
 import { Section } from "@/components/ui/Section";
@@ -14,6 +15,8 @@ type CoverageSectionProps = {
   body: string;
   regions: readonly string[];
   caption: string;
+  /** Homepage promotes the flat map to the live 3D coverage field; /about keeps the SVG. */
+  interactive?: boolean;
 };
 
 /** Coverage statement + stylized network map. Reused by the homepage and /about. */
@@ -25,6 +28,7 @@ export function CoverageSection({
   body,
   regions,
   caption,
+  interactive = false,
 }: CoverageSectionProps) {
   return (
     <Section id={id} className="border-t border-border/60">
@@ -42,7 +46,7 @@ export function CoverageSection({
         <Reveal>
           <div className="relative aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-surface/40">
             <GridBackground animated={false} />
-            <CoverageMap />
+            {interactive ? <CoverageField fallback={<CoverageMap />} /> : <CoverageMap />}
             <span className="absolute bottom-4 left-4 text-sm font-medium text-muted">{caption}</span>
           </div>
         </Reveal>
