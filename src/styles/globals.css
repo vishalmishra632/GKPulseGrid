@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+    /* Clear the fixed 4rem header when jumping to in-page anchors. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
+    color: var(--color-foreground);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Signature "network grid" pattern. The GridBackground component adds the edge
+     fade and the slow pan on top of this. Lines lean on a lighter neutral so the
+     grid actually reads against the near-black canvas. */
+  .pulse-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-neutral-600) 42%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-neutral-600) 42%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+/* Keyframes for the PulseGrid signature motifs. The grid pans exactly one cell
+   (64px) so the loop is seamless; nodes breathe in opacity and scale. */
+@keyframes grid-pan {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-64px, -64px, 0);
+  }
+}
+
+/* Opacity-only so the pulse never re-rasterizes the drop-shadow filter around
+   the SVG nodes — keeps the 2D fallback cheap on low-power devices. */
+@keyframes node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
