@@ -15,18 +15,18 @@ export function Logo({ className }: LogoProps) {
   return (
     <span className={cn("inline-flex h-9 items-center sm:h-10", className)}>
       <Image
-        src="/brand/logo-light-t.png"
+        src="/brand/logo-light-v2.png"
         alt="GKPulseGrid"
-        width={1076}
-        height={312}
+        width={3481}
+        height={1029}
         priority
         className={cn(imageClass, "dark:hidden")}
       />
       <Image
-        src="/brand/logo-dark-t.png"
+        src="/brand/logo-dark-v2.png"
         alt="GKPulseGrid"
-        width={1420}
-        height={402}
+        width={3481}
+        height={1029}
         priority
         className={cn(imageClass, "hidden dark:block")}
       />
